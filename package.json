@@ -1,0 +1,63 @@
+{
+  "name": "bot-client",
+  "version": "1.0.1",
+  "description": "Cliente para el sistema eduAR BotPresupuestos",
+  "author": "eduAR Team",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "npx puppeteer browsers install chrome",
+    "dist": "npm run postinstall && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.eduar.botpresupuestos",
+    "asar": true,
+    "asarUnpack": [
+      "puppeteer-bin/**/*"
+    ],
+    "files": [
+      "**/*",
+      "!**/.wwebjs_auth/**/*",
+      "!dist/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "BotPresupuestos",
+      "createDesktopShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "eduuu1984-del",
+        "repo": "eduAR-bot-client"
+      }
+    ]
+  },
+
+  "dependencies": {
+    "electron-updater": "^6.7.3",
+    "firebase": "^12.8.0",
+    "qrious": "^4.0.2",
+    "socket.io-client": "^4.8.1",
+    "whatsapp-web.js": "github:pedroslopez/whatsapp-web.js#main"
+  },
+
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^26.4.0"
+  }
+}

@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Archivos de compilación y salida
+dist/
+build/
+out/
+
+# Sesiones y caché de WhatsApp/Puppeteer
+.wwebjs_auth/
+.wwebjs_cache/
+puppeteer-bin/
+
+# Archivos de entorno y logs
+.env
+*.log
+npm-debug.log*
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
